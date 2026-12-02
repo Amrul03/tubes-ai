@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.egg-info/
+.langgraph_api/
+data/raw/**
+data/processed/**
+data/docs/**
+!**/.gitkeep
+models/*.joblib
+vectorstore/**
+outputs/sesi/*.md

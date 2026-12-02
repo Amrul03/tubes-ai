@@ -1,0 +1,34 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	ask_user(ask_user)
+	triage(triage)
+	emergency_response(emergency_response)
+	classifier(classifier)
+	health_info(health_info)
+	medication(medication)
+	reviewer(reviewer)
+	report_writer(report_writer)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	ask_user --> intake;
+	classifier --> health_info;
+	health_info -.-> medication;
+	health_info -.-> reviewer;
+	intake -.-> ask_user;
+	intake -.-> triage;
+	medication --> reviewer;
+	reviewer -.-> health_info;
+	reviewer -.-> report_writer;
+	triage -.-> classifier;
+	triage -.-> emergency_response;
+	emergency_response --> __end__;
+	report_writer --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

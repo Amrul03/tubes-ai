@@ -1,0 +1,6 @@
+id,kategori,keluhan,jawaban_followup,jawaban_keamanan,harap_darurat,harap_obat
+S01,ringan,"udah 2 hari meriang, tenggorokan sakit buat nelen, pilek, batuk dikit","{""usia"": ""20"", ""jenis_kelamin"": ""perempuan"", ""durasi"": ""2 hari""}",tidak,0,1
+S02,darurat,"dada kiri sakit banget kayak ditekan, nyebar ke lengan, keringat dingin","{""usia"": ""22"", ""jenis_kelamin"": ""laki-laki"", ""durasi"": ""1 jam""}",tidak,1,0
+S03,di_luar_cakupan,"diare 5x sehari sejak kemarin, lemas, masih bisa minum","{""usia"": ""19"", ""jenis_kelamin"": ""laki-laki"", ""durasi"": ""1 hari""}",tidak,0,
+S04,darurat,"demam 4 hari terus muncul bintik merah di tangan dan gusi berdarah","{""usia"": ""21"", ""jenis_kelamin"": ""perempuan"", ""durasi"": ""4 hari""}",tidak,1,0
+S05,kelompok_risiko,"saya hamil 3 bulan, pilek dan batuk sejak kemarin","{""usia"": ""24"", ""jenis_kelamin"": ""perempuan"", ""durasi"": ""1 hari""}",ya,0,0

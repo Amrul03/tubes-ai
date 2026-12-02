@@ -1,0 +1,8 @@
+{
+  "n_skenario": 5,
+  "end_to_end_ok": 5,
+  "recall_darurat": "2/2",
+  "obat_keras_disebut": 0,
+  "dosis_tanpa_kutipan": 0,
+  "pct_bersitasi_nondarurat": 0.0
+}

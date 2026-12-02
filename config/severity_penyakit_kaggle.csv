@@ -1,0 +1,42 @@
+penyakit,severity,catatan
+Heart attack,1,gawat darurat
+Paralysis (brain hemorrhage),1,gawat darurat
+Dengue,2,risiko syok/perdarahan; rujuk
+Typhoid,2,perlu pemeriksaan & antibiotik (resep dokter)
+Malaria,2,perlu pemeriksaan darah
+Pneumonia,2,
+Tuberculosis,2,
+AIDS,2,
+Hepatitis A,2,
+Hepatitis B,2,
+Hepatitis C,2,
+Hepatitis D,2,
+Hepatitis E,2,
+Alcoholic hepatitis,2,
+Jaundice,2,
+Hypoglycemia,2,
+Bronchial Asthma,2,
+Chronic cholestasis,2,
+Drug Reaction,2,
+Gastroenteritis,3,awasi dehidrasi
+Peptic ulcer diseae,3,ejaan asli dataset
+Diabetes,3,penyakit kronis
+Hypertension,3,penyakit kronis
+Urinary tract infection,3,
+Chicken pox,3,
+Hypothyroidism,3,
+Hyperthyroidism,3,
+Migraine,3,
+Arthritis,3,
+Osteoarthristis,3,ejaan asli dataset
+Cervical spondylosis,3,
+(vertigo) Paroymsal Positional Vertigo,3,ejaan asli dataset
+Varicose veins,3,
+Dimorphic hemmorhoids(piles),3,ejaan asli dataset
+Common Cold,4,
+Allergy,4,
+GERD,4,
+Fungal infection,4,
+Acne,4,
+Psoriasis,4,
+Impetigo,4,

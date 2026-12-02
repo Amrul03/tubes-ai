@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": { "sehatrantau": "./src/sehatrantau/graph.py:graph" },
+  "env": ".env"
+}

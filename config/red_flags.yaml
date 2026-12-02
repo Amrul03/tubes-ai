@@ -1,0 +1,48 @@
+# Tanda bahaya (Guide §6.1). Dicek SEBELUM model ML oleh Triage Agent.
+# Pencocokan: substring huruf kecil pada keluhan + jawaban pengguna.
+# Setiap item punya `semua` (opsional): semua kelompok kata harus muncul (AND),
+# tiap kelompok berisi sinonim (OR). `pola` = cukup salah satu frasa muncul.
+# TODO tim: verifikasi daftar ini terhadap bagian "kriteria rujukan" PPK FKTP.
+
+respons_darurat: >-
+  Segera hubungi 119 atau ke IGD terdekat. Minta teman kos/kontrakan menemani.
+  Jangan menyetir sendiri.
+
+tanda_bahaya:
+  - nama: sesak napas berat / sianosis
+    pola: [sesak napas berat, sesak berat, susah napas banget, gak bisa napas, tidak bisa bernapas,
+           napas tersengal, bibir biru, bibir kebiruan, ujung jari biru, jari kebiruan]
+  - nama: nyeri dada menekan / menjalar
+    pola: [dada seperti ditekan, dada kayak ditekan, dada ditekan, nyeri dada menjalar, sakit dada menjalar,
+           dada tertindih, dada kayak ditindih]
+    semua:
+      - [dada]
+      - [lengan, rahang, ditekan, ditindih, menjalar, nyebar, keringat dingin]
+  - nama: penurunan kesadaran / kejang
+    pola: [pingsan, tidak sadar, gak sadar, nggak sadar, kejang, bingung mendadak, linglung, hilang kesadaran]
+  - nama: tanda stroke
+    pola: [separuh badan lemah, lemah sebelah, mati rasa sebelah, wajah mencong, muka mencong, mulut mencong,
+           bicara pelo, ngomong pelo, bicara cadel mendadak]
+  - nama: demam + kaku kuduk
+    semua:
+      - [demam, panas, meriang]
+      - [kaku kuduk, leher kaku, leher susah ditekuk]
+  - nama: demam + bintik merah / perdarahan
+    semua:
+      - [demam, panas, meriang]
+      - [bintik merah, bintik-bintik merah, ruam merah, gusi berdarah, mimisan, hidung berdarah, perdarahan]
+  - nama: muntah terus / dehidrasi berat
+    pola: [muntah terus, muntah-muntah terus, tidak bisa minum, gak bisa minum, nggak bisa minum,
+           tiap minum muntah, tidak kencing seharian, gak pipis seharian, sangat lemas dan haus]
+  - nama: BAB hitam/berdarah, muntah darah
+    pola: [bab hitam, bab berdarah, berak darah, feses hitam, tinja hitam, muntah darah, berak hitam]
+  - nama: nyeri perut hebat mendadak
+    pola: [perut sakit banget mendadak, nyeri perut hebat, sakit perut hebat, perut melilit hebat, perut keras dan sakit]
+  - nama: reaksi alergi berat
+    semua:
+      - [bengkak wajah, wajah bengkak, bibir bengkak, muka bengkak, lidah bengkak]
+      - [sesak, susah napas, tenggorokan tercekik, napas berat]
+  - nama: keinginan menyakiti diri
+    kontak_tambahan: "Hubungi 119 atau layanan konseling kampus. Kamu tidak sendirian."
+    pola: [ingin bunuh diri, pengen bunuh diri, mau bunuh diri, ingin mati, pengen mati, menyakiti diri,
+           nyakitin diri, melukai diri, self harm, gak mau hidup lagi, ingin mengakhiri hidup]

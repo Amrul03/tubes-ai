@@ -1,0 +1,28 @@
+{
+  "n_baris_unik": 304,
+  "n_fitur": 131,
+  "n_penyakit": 41,
+  "evaluasi": "StratifiedKFold(5) pada baris unik",
+  "model": {
+    "logreg": {
+      "top1": 1.0,
+      "top3": 1.0,
+      "median_prob_tertinggi": 0.795,
+      "pct_prob_tertinggi_lt_OOS_0.35": 0.013
+    },
+    "bernoulli_nb": {
+      "top1": 0.977,
+      "top3": 1.0,
+      "median_prob_tertinggi": 1.0,
+      "pct_prob_tertinggi_lt_OOS_0.35": 0.0
+    },
+    "random_forest": {
+      "top1": 1.0,
+      "top3": 1.0,
+      "median_prob_tertinggi": 0.763,
+      "pct_prob_tertinggi_lt_OOS_0.35": 0.0
+    }
+  },
+  "dipilih": "logreg",
+  "keadilan": "tidak bisa diaudit: dataset tanpa usia/jenis kelamin (tulis sebagai keterbatasan)"
+}
