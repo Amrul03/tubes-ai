@@ -77,6 +77,36 @@ def kandidat_evidence(teks: str, k: int = N_KANDIDAT) -> list[tuple[str, str]]:
     return list(zip(kamus["kode"].iloc[idx], kamus["teks"].iloc[idx]))
 
 
+NEGASI = re.compile(r"(tidak|tak|gak|ga|nggak|enggak|bukan|tanpa|belum)\s+(ada\s+)?$")
+
+
+@lru_cache
+def _sinonim() -> list[tuple[re.Pattern, str]]:
+    """Frasa dari kolom pertanyaan_id kamus (dipisah ' / ') -> kode gejala."""
+    kamus = _kamus()
+    if "pertanyaan_id" not in kamus.columns:
+        return []
+    pola = []
+    for kode, teks in zip(kamus["kode"], kamus["pertanyaan_id"].astype(str)):
+        for frasa in (f.strip().lower() for f in teks.split("/")):
+            if len(frasa) >= 4:
+                pola.append((re.compile(rf"(?<!\w){re.escape(frasa)}(?!\w)"), kode))
+    return pola
+
+
+def cocok_sinonim(teks: str) -> list[str]:
+    t = teks.lower()
+    hasil = []
+    for pola, kode in _sinonim():
+        for m in pola.finditer(t):
+            if not NEGASI.search(t[max(0, m.start() - 15):m.start()]) and kode not in hasil:
+                hasil.append(kode)
+                break
+    if "high_fever" in hasil and "mild_fever" in hasil:  # "demam tinggi" juga cocok dengan frasa "demam"
+        hasil.remove("mild_fever")
+    return hasil
+
+
 # ---------- fallback deterministik ----------
 def ekstrak_regex(teks: str) -> dict:
     t = teks.lower()
@@ -136,6 +166,10 @@ def run(state):
     profile["kelompok_risiko"] = bool(llm.get("kelompok_risiko") or rx.get("kelompok_risiko")
                                       or (profile.get("usia") is not None and profile["usia"] < 15))
     evidences = [e for e in llm.get("evidences", []) if e in sah]
+    # pencocokan sinonim kamus secara deterministik: menutup gejala yang terlewat oleh LLM
+    for kode in cocok_sinonim(state.get("user_message", "")):
+        if kode not in evidences:
+            evidences.append(kode)
     free = llm.get("gejala") or rx.get("gejala", [])
 
     sudah = set((state.get("user_answers") or {}).keys())

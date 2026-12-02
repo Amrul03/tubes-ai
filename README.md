@@ -9,7 +9,7 @@ Panduan lengkap: [docs/GUIDE_SehatRantau_MAS.md](docs/GUIDE_SehatRantau_MAS.md).
 py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt -e .
-copy .env.example .env   # lalu isi GOOGLE_API_KEY
+copy .env.example .env   # lalu isi GROQ_API_KEY
 ```
 
 ## Urutan pengerjaan (Guide §9)

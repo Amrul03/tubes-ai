@@ -21,7 +21,8 @@ def run(state):
     teks = (state.get("user_message", "") + " " + " ".join(state.get("free_symptoms", []))).lower()
     if not CLASSIFIER_PATH.exists():
         print(f"[classifier] {CLASSIFIER_PATH.name} belum ada -> dianggap di luar cakupan model")
-        return {"top3": [], "max_severity": 5, "out_of_scope": True, "trace": ["classifier"]}
+        return {"top3": [], "max_severity": 5, "out_of_scope": True, "oos_alasan": "model_belum_ada",
+                "trace": ["classifier"]}
 
     b = load_bundle()
     # Opsi B (Kaggle) sudah mencakup dengue/tifoid/diare -> bundle menyimpan daftar kata kuncinya sendiri
@@ -41,6 +42,13 @@ def run(state):
     top3 = [{"penyakit": str(model.classes_[i]), "p": round(float(p[i]), 3),
              "severity": int(sev.get(model.classes_[i], 5))} for i in idx]
     serius = [t["severity"] for t in top3 if t["p"] >= SERIOUS_PROB]
-    oos = top3[0]["p"] < OOS_THRESHOLD or kata_oos or not state.get("evidences")
+    if not state.get("evidences"):
+        alasan = "tanpa_gejala_cocok"
+    elif kata_oos:
+        alasan = "kata_kunci"
+    elif top3[0]["p"] < OOS_THRESHOLD:
+        alasan = "keyakinan_rendah"
+    else:
+        alasan = ""
     return {"top3": top3, "max_severity": min(serius) if serius else 5,
-            "out_of_scope": oos, "trace": ["classifier"]}
+            "out_of_scope": bool(alasan), "oos_alasan": alasan, "trace": ["classifier"]}

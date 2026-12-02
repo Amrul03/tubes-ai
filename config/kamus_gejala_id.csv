@@ -21,10 +21,10 @@ chest_pain,chest pain,,,nyeri dada / sakit dada / dada sesak
 chills,chills,,,menggigil / meriang / panas dingin
 cold_hands_and_feets,cold hands and feets,,,tangan dan kaki dingin / ujung jari dingin
 coma,coma,,,koma / tidak sadarkan diri
-congestion,congestion,,,hidung tersumbat / hidung mampet / buntu
+congestion,congestion,,,hidung tersumbat / hidung mampet / buntu / mampet
 constipation,constipation,,,sembelit / susah BAB / sulit buang air besar
 continuous_feel_of_urine,continuous feel of urine,,,terus ingin kencing / anyang-anyangan / sering kebelet pipis
-continuous_sneezing,continuous sneezing,,,bersin terus-menerus / bersin-bersin
+continuous_sneezing,continuous sneezing,,,bersin terus-menerus / bersin-bersin / bersin terus / bersin
 cough,cough,,,batuk / batuk-batuk
 cramps,cramps,,,kram / otot kejang / keram
 dark_urine,dark urine,,,urine gelap / kencing berwarna teh pekat
@@ -59,11 +59,11 @@ joint_pain,joint pain,,,nyeri sendi / sendi sakit / linu
 knee_pain,knee pain,,,nyeri lutut / lutut sakit
 lack_of_concentration,lack of concentration,,,sulit konsentrasi / susah fokus
 lethargy,lethargy,,,lesu / tidak bertenaga / malas bergerak
-loss_of_appetite,loss of appetite,,,nafsu makan hilang / tidak nafsu makan / malas makan
+loss_of_appetite,loss of appetite,,,nafsu makan hilang / tidak nafsu makan / malas makan / nafsu makan menurun / nafsu makan turun / nafsu makan berkurang
 loss_of_balance,loss of balance,,,kehilangan keseimbangan / sempoyongan / mudah jatuh
 loss_of_smell,loss of smell,,,hilang penciuman / tidak bisa mencium bau / anosmia
 malaise,malaise,,,tidak enak badan / badan lemas / meriang
-mild_fever,mild fever,,,demam ringan / sumeng / agak panas
+mild_fever,mild fever,,,demam ringan / sumeng / agak panas / demam
 mood_swings,mood swings,,,suasana hati berubah-ubah / mood naik turun
 movement_stiffness,movement stiffness,,,kaku saat bergerak / badan kaku
 mucoid_sputum,mucoid sputum,,,dahak berlendir / batuk berdahak kental
@@ -115,7 +115,7 @@ swelling_of_stomach,swelling of stomach,,,perut bengkak / perut membesar
 swollen_blood_vessels,swollen blood vessels,,,pembuluh darah bengkak / urat bengkak
 swollen_extremeties,swollen extremeties,,,tangan atau kaki bengkak / anggota badan bengkak
 swollen_legs,swollen legs,,,kaki bengkak / tungkai bengkak
-throat_irritation,throat irritation,,,tenggorokan gatal / tenggorokan sakit / radang tenggorokan
+throat_irritation,throat irritation,,,tenggorokan gatal / tenggorokan sakit / radang tenggorokan / sakit tenggorokan / sakit menelan
 toxic_look_(typhos),toxic look (typhos),,,tampak sangat sakit dan lemas / wajah pucat lesu
 ulcers_on_tongue,ulcers on tongue,,,sariawan di lidah / luka di lidah
 unsteadiness,unsteadiness,,,goyah / tidak stabil saat berdiri / limbung

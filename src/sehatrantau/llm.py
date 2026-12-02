@@ -9,15 +9,10 @@ from sehatrantau.settings import VECTORSTORE_DIR
 
 @lru_cache
 def get_llm():
-    provider = os.getenv("LLM_PROVIDER", "google").lower()
-    if provider == "ollama":
-        from langchain_ollama import ChatOllama  # pip install langchain-ollama
-        return ChatOllama(model=os.getenv("OLLAMA_MODEL", "llama3.1"), temperature=0)
-    key = os.getenv("GOOGLE_API_KEY", "")
-    if not key or key.startswith("isi_"):
-        raise RuntimeError("GOOGLE_API_KEY belum diisi di .env (mode tanpa LLM)")
-    from langchain_google_genai import ChatGoogleGenerativeAI
-    return ChatGoogleGenerativeAI(model=os.getenv("LLM_MODEL", "gemini-2.5-flash"), temperature=0)
+    """LLM dengan routing multi API key + fallback antar-provider (lihat llm_router.py).
+    Dipakai agen seperti chat model biasa: .invoke(...) dan .with_structured_output(...).invoke(...)."""
+    from sehatrantau.llm_router import LLMRouter
+    return LLMRouter()
 
 
 class _E5Embeddings:

@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SehatRantau: chat",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/chat.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "env": { "HF_HUB_DISABLE_SYMLINKS_WARNING": "1" }
+    },
+    {
+      "name": "SehatRantau: run_eval",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/run_eval.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.env",
+      "env": { "HF_HUB_DISABLE_SYMLINKS_WARNING": "1" }
+    }
+  ]
+}

@@ -48,7 +48,18 @@ def report_writer(state, config: RunnableConfig):
         bagian.append(", ".join(info_prof) + ".")
 
     if state.get("out_of_scope") or not state.get("top3"):
-        bagian += ["", "_Keluhan ini di luar cakupan model kami; berikut informasi dari pedoman Kemenkes._"]
+        pesan_oos = {
+            "keyakinan_rendah": "Gejala yang kamu ceritakan cukup umum dan belum khas mengarah ke satu kondisi "
+                                "tertentu, jadi model tidak menampilkan tebakan. Pemeriksaan langsung oleh tenaga "
+                                "kesehatan akan lebih tepat.",
+            "kata_kunci": "Keluhan ini di luar cakupan model kami; berikut informasi dari pedoman Kemenkes.",
+            "tanpa_gejala_cocok": "Gejalamu belum bisa dicocokkan dengan daftar gejala model, jadi model tidak "
+                                  "menampilkan kemungkinan kondisi.",
+            "model_belum_ada": "Model klasifikasi belum tersedia di sistem.",
+        }
+        bagian += ["", f"_{pesan_oos.get(state.get('oos_alasan', ''), pesan_oos['kata_kunci'])}_"]
+        if state.get("evidences"):
+            bagian.append(f"Gejala yang dikenali: {', '.join(state.get('free_symptoms', []))}.")
     else:
         bagian += ["", "## Kemungkinan kondisi (bukan diagnosis)",
                    "| Kemungkinan | Keyakinan model | Tingkat keparahan |", "| --- | --- | --- |"]

@@ -39,6 +39,10 @@ def run(state):
     except Exception as e:
         print(f"[health_info] retriever gagal: {e}")
         docs = []
+    if not docs:  # vector store kosong: jangan minta LLM mengarang tanpa konteks
+        return {"health_info": "_Dokumen pedoman Kemenkes (PPK FKTP) belum dimuat ke sistem, jadi penjelasan "
+                               "berbasis pedoman belum bisa ditampilkan._",
+                "allow_selfcare": boleh_swamedikasi(state), "citations": [], "trace": ["health_info"]}
     konteks = "\n\n".join(
         f"[{Path(d.metadata.get('source', '?')).name} hal.{d.metadata.get('page', 0) + 1}] {d.page_content}"
         for d in docs) or "(kosong)"

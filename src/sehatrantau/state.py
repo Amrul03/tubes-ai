@@ -16,6 +16,7 @@ class SehatState(TypedDict, total=False):
     top3: list[dict]              # [{"penyakit": "URTI", "p": 0.41, "severity": 4}, ...]
     max_severity: int             # severity paling berat (angka terkecil) di top-3 dengan p >= SERIOUS_PROB
     out_of_scope: bool
+    oos_alasan: str               # model_belum_ada | tanpa_gejala_cocok | kata_kunci | keyakinan_rendah | ""
     health_info: str
     citations: list[dict]
     allow_selfcare: bool

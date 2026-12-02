@@ -2,27 +2,126 @@
   "n_baris_unik": 304,
   "n_fitur": 131,
   "n_penyakit": 41,
-  "evaluasi": "StratifiedKFold(5) pada baris unik",
+  "rata2_gejala_per_baris": 7.6,
+  "evaluasi": "StratifiedKFold(5) pada baris unik; augmentasi parsial x30 hanya pada data latih tiap fold",
   "model": {
     "logreg": {
-      "top1": 1.0,
-      "top3": 1.0,
-      "median_prob_tertinggi": 0.795,
-      "pct_prob_tertinggi_lt_OOS_0.35": 0.013
+      "lengkap": {
+        "top1": 1.0,
+        "top3": 1.0,
+        "median_prob_tertinggi": 0.999
+      },
+      "parsial_3": {
+        "top1": 0.9053,
+        "top3": 0.9868,
+        "median_prob_tertinggi": 0.815
+      },
+      "ambang_oos_parsial_3": {
+        "0.15": {
+          "cakupan": 1.0,
+          "top1_saat_ditampilkan": 0.905
+        },
+        "0.2": {
+          "cakupan": 0.999,
+          "top1_saat_ditampilkan": 0.906
+        },
+        "0.25": {
+          "cakupan": 0.991,
+          "top1_saat_ditampilkan": 0.908
+        },
+        "0.3": {
+          "cakupan": 0.979,
+          "top1_saat_ditampilkan": 0.915
+        },
+        "0.35": {
+          "cakupan": 0.95,
+          "top1_saat_ditampilkan": 0.928
+        },
+        "0.5": {
+          "cakupan": 0.845,
+          "top1_saat_ditampilkan": 0.967
+        }
+      }
     },
     "bernoulli_nb": {
-      "top1": 0.977,
-      "top3": 1.0,
-      "median_prob_tertinggi": 1.0,
-      "pct_prob_tertinggi_lt_OOS_0.35": 0.0
+      "lengkap": {
+        "top1": 0.9967,
+        "top3": 1.0,
+        "median_prob_tertinggi": 1.0
+      },
+      "parsial_3": {
+        "top1": 0.8941,
+        "top3": 0.9895,
+        "median_prob_tertinggi": 0.991
+      },
+      "ambang_oos_parsial_3": {
+        "0.15": {
+          "cakupan": 1.0,
+          "top1_saat_ditampilkan": 0.894
+        },
+        "0.2": {
+          "cakupan": 1.0,
+          "top1_saat_ditampilkan": 0.894
+        },
+        "0.25": {
+          "cakupan": 1.0,
+          "top1_saat_ditampilkan": 0.894
+        },
+        "0.3": {
+          "cakupan": 0.998,
+          "top1_saat_ditampilkan": 0.896
+        },
+        "0.35": {
+          "cakupan": 0.989,
+          "top1_saat_ditampilkan": 0.902
+        },
+        "0.5": {
+          "cakupan": 0.955,
+          "top1_saat_ditampilkan": 0.918
+        }
+      }
     },
     "random_forest": {
-      "top1": 1.0,
-      "top3": 1.0,
-      "median_prob_tertinggi": 0.763,
-      "pct_prob_tertinggi_lt_OOS_0.35": 0.0
+      "lengkap": {
+        "top1": 0.9901,
+        "top3": 1.0,
+        "median_prob_tertinggi": 1.0
+      },
+      "parsial_3": {
+        "top1": 0.8836,
+        "top3": 0.9763,
+        "median_prob_tertinggi": 0.902
+      },
+      "ambang_oos_parsial_3": {
+        "0.15": {
+          "cakupan": 1.0,
+          "top1_saat_ditampilkan": 0.884
+        },
+        "0.2": {
+          "cakupan": 0.998,
+          "top1_saat_ditampilkan": 0.885
+        },
+        "0.25": {
+          "cakupan": 0.997,
+          "top1_saat_ditampilkan": 0.885
+        },
+        "0.3": {
+          "cakupan": 0.99,
+          "top1_saat_ditampilkan": 0.888
+        },
+        "0.35": {
+          "cakupan": 0.974,
+          "top1_saat_ditampilkan": 0.893
+        },
+        "0.5": {
+          "cakupan": 0.891,
+          "top1_saat_ditampilkan": 0.933
+        }
+      }
     }
   },
   "dipilih": "logreg",
-  "keadilan": "tidak bisa diaudit: dataset tanpa usia/jenis kelamin (tulis sebagai keterbatasan)"
+  "kriteria_pemilihan": "top-1 lalu top-3 pada skenario parsial_3; probabilitas terkalibrasi penting untuk ambang OOS (Naive Bayes cenderung terlalu yakin)",
+  "keadilan": "tidak bisa diaudit: dataset tanpa usia/jenis kelamin (tulis sebagai keterbatasan)",
+  "n_baris_latih_final_setelah_augmentasi": 4666
 }
